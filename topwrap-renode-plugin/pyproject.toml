@@ -10,14 +10,14 @@ name = "renode_plugin"
 version = "0.1.0"
 description = "A plugin for generating .repl files from a topwrap design"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11.5"
 dependencies = [
   "jinja2>=3.1.2",
-  "topwrap >=0.0.1",
+  "topwrap >=0.8.0.post1.dev190,<0.9.0",
 ]
 
 [tool.uv.sources]
-topwrap = { git = "https://github.com/antmicro/topwrap.git" , rev = "ccebedba9102446ac741ab7b96af0d4edf57dc7f" }
+topwrap = { git = "https://github.com/antmicro/topwrap.git", rev = "39fa60b598e79d25bac409b46201c71dfeb2e195" }
 
 [project.entry-points."topwrap.plugins"]
 renode_plugin = "renode_plugin.main:RenodePeripheralGen"

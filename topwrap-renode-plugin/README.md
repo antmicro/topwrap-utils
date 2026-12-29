@@ -8,7 +8,13 @@ These platform files can be used to [test designs in Renode](https://renode.read
 
 ## Installation
 
-This plugin is available as a python package and can be installed from this repo using for example `pip`:
+Topwrap must be installed manually from Git first:
+
+```shell
+$ pip install "git+https://github.com/antmicro/topwrap.git"
+```
+
+Then the plugin can be installed from this repo using for example `pip`:
 
 ```shell
 $ pip install "git+https://github.com/antmicro/topwrap-utils.git#subdirectory=topwrap-renode-plugin"
