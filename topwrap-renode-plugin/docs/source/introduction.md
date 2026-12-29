@@ -1,6 +1,6 @@
 # Introduction
 
-This [Topwrap](https://antmicro.github.io/topwrap/index.html)-plugin helps in automating the creation of a testable [Renode platform definition (REPL)](https://renode.readthedocs.io/en/latest/advanced/platform_description_format.html), based upon a Topwrap [design YAML](https://antmicro.github.io/topwrap/description_files.html#design-description).
+This [Topwrap](https://antmicro.github.io/topwrap/index.html)-plugin helps in automating the creation of a testable [Renode platform definition (REPL)](https://renode.readthedocs.io/en/latest/advanced/platform_description_format.html), based upon a Topwrap [design YAML](https://antmicro.github.io/topwrap/description_files.html#module-description).
 The plugin extends the Topwrap design YAML with [new metadata fields](./syntax.md) to specify how instantiated IP cores should map to Renode peripherals or CPUs.
 In addition, the plugin will also interpret the memory maps belonging to any interconnection network in the design and translate this to Renode's system bus.
 
@@ -15,7 +15,7 @@ In the same directory as your `design.yaml`, using the [`uv`](https://docs.astra
 uv venv # set up the environment
 uv pip install "git+https://github.com/antmicro/topwrap.git" # if not already installed
 uv pip install "git+https://github.com/antmicro/topwrap-utils.git#subdirectory=topwrap-renode-plugin"
-uv run topwrap build -d design.yaml -b build # outputs are placed in ./build
+uv run topwrap generate --verilog -t build design.yaml # outputs are placed in ./build
 ```
 
 :::{note}

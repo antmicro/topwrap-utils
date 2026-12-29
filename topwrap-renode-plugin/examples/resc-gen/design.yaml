@@ -1,48 +1,49 @@
 # Copyright (c) 2026 Antmicro <www.antmicro.com>
 # SPDX-License-Identifier: Apache-2.0
 
-name: example-resc-gen
+id: vendor:libdefault:example-resc-gen:0.1
 
-clock_domains:
-  default:
-    signal: clk_i
-
-reset_domains:
-  default:
-    signal: rst_ni
-    polarity: active low
-
-external:
-  ports:
+signals:
     in:
     - clk_i
     - rst_ni
 
-interconnects:
-  con0:
-    type: AXI
-    reset: rst_ni
-    clock: clk_i
-    params:
-      atop: False
-    memory_map: mmap0
-    managers:
-      core0:
-        ifu_axi:
-          id_width: 3
+structure:
+  clock_domains:
+    default:
+      signal: clk_i
 
-memory_maps:
-  mmap0:
+  reset_domains:
+    default:
+      signal: rst_ni
+      polarity: active low
+
+  interconnects:
+    con0:
+      type: AXI
+      reset: rst_ni
+      clock: clk_i
+      params:
+        atop: False
+      memory_map: mmap0
+      managers:
+        core0:
+          ifu_axi:
+            id_width: 3
+
+  memory_maps:
+    mmap0:
+      peripheral0:
+        axi:
+          address: 0x30000000
+          params:
+            size: 0x1000
+
+  ips:
+    core0:
+      file: repo[repo]:generic_core
     peripheral0:
-      axi:
-        address: 0x30000000
-        size: 0x1000
-
-ips:
-  core0:
-    file: repo[repo]:generic_core
-  peripheral0:
-    file: repo[repo]:generic_peripheral
+      file: repo[repo]:generic_peripheral
 
 extensions:
   renode_peripheral_gen:

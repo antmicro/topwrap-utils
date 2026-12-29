@@ -24,7 +24,7 @@ Note that more steps are required to [test with Renode](https://renode.readthedo
 ## Assigning Renode devices
 
 In order to generate a REPL for a design, the plugin takes as input metadata that maps properties of IP-core modules to Renode peripherals and their configuration settings.
-This metadata is specified in either the IP-core's module or the Topwrap design YAML (see [syntax](./syntax.md)) and requires familiarity with the [Design description format](https://antmicro.github.io/topwrap/description_files.html#design-description).
+This metadata is specified in either the IP-core's module or the Topwrap design YAML (see [syntax](./syntax.md)) and requires familiarity with the [Design description format](https://antmicro.github.io/topwrap/description_files.html#module-description).
 There is no inference of assignments, so this step is **required**.
 
 ## Generating platform definitions
@@ -39,7 +39,7 @@ The [examples directory](https://github.com/antmicro/topwrap-utils/tree/main/top
 uv venv
 uv pip install "topwrap @ git+https://github.com/antmicro/topwrap"
 uv pip install "topwrap-renode-plugin @ git+https://github.com/antmicro/topwrap-utils.git#subdirectory=topwrap-renode-plugin"
-uv run topwrap build -d . -b build
+uv run topwrap generate --verilog -t build design.yaml
 ```
 
 The REPL's are placed in `./build`.

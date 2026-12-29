@@ -5,7 +5,7 @@ BUILD_DIR := ./build
 OUTPUT := $(BUILD_DIR)/output.repl
 
 $(OUTPUT): design.yaml | $(BUILD_DIR)
-	topwrap build -d $< -b $(BUILD_DIR)
+	topwrap generate --specification -t $(BUILD_DIR) $<
 
 clean:
 	rm -r $(BUILD_DIR)

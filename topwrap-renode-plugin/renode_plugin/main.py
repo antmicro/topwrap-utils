@@ -1,9 +1,7 @@
 import logging
 from pathlib import Path
 
-from topwrap.model.design import Design
 from topwrap.plugin.base import BasePlugin, BuildContext, OutputDir
-from typing_extensions import cast
 
 from renode_plugin.repl import (
     RENODE_GUEST_PAGE_SIZE,
@@ -36,10 +34,6 @@ class RenodePeripheralGen(BasePlugin):
             logger.error("expected top module to exist")
             exit(1)
 
-        if not top_module.design:
-            logger.error("expected top-level design")
-            exit(1)
-
         resolvers: dict[str, RenodeDeviceFieldResolve] = {}
 
         for mod in ctx.repo_modules:
@@ -53,19 +47,17 @@ class RenodePeripheralGen(BasePlugin):
                     exit(1)
                 resolvers[module_id] = res
 
-        top_design = cast(Design, top_module.design)
+        output_maps = parse_output_maps(top_module)
 
-        output_maps = parse_output_maps(top_design)
-
-        for resolver in create_resolvers(top_design):
+        for resolver in create_resolvers(top_module):
             module_id = resolver.get_module_id().combined()
             logger.info(f"top level design overrides resolver for {module_id}")
             resolvers[module_id] = resolver
 
         resolver_list = list(resolvers.values())
-        renode_mapping = RenodeMapping.create_mapping(resolver_list, top_design)
+        renode_mapping = RenodeMapping.create_mapping(resolver_list, top_module)
 
-        memory_map = resolve_memorymap(top_design, renode_mapping)
+        memory_map = resolve_memorymap(top_module, renode_mapping)
 
         for i_name, mm in memory_map.items():
             if mm is None:
@@ -88,7 +80,7 @@ class RenodePeripheralGen(BasePlugin):
         resc_gen = RESC_Simple.from_top_module(top_module, renode_mapping)
 
         if not resc_gen.has_repl():
-            external_input = parse_external(top_design)
+            external_input = parse_external(top_module)
             top_output = resolve_top_output(output_maps, external_input)
             resc_gen.set_repl_path(top_output.filename)
 

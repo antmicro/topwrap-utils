@@ -16,14 +16,13 @@ from topwrap.model.connections import (
     InterfaceConnection,
     ReferencedInterface,
 )
-from topwrap.model.design import Design, ModuleInstance
 from topwrap.model.interconnect import (
     Interconnect,
     InterconnectManagerParams,
     InterconnectSubordinateParams,
 )
 from topwrap.model.misc import Identifier, ObjectId, VariableName
-from topwrap.model.module import Module
+from topwrap.model.module import Module, ModuleInstance
 from typing_extensions import Any, Callable, Iterable, Optional, Union, cast
 
 logger = logging.getLogger(__name__)
@@ -249,7 +248,7 @@ class RenodeMapping:
 
     @staticmethod
     def create_mapping(
-        resolvers: list[RenodeDeviceFieldResolve], design: Design
+        resolvers: list[RenodeDeviceFieldResolve], design: Module
     ) -> "RenodeMapping":
         resolver_lookup = {r.get_module_id(): r for r in resolvers}
         mapping = RenodeMapping({})
@@ -352,7 +351,7 @@ def _get_subordinate_mmap(
 
 
 def resolve_memorymap(
-    design: Design, mapping: RenodeMapping
+    design: Module, mapping: RenodeMapping
 ) -> dict[VariableName, RenodeMemoryMap | None]:
     intercon = list(design.interconnects)
 
@@ -483,7 +482,7 @@ def create_resolvers_mod(mod: Module) -> Optional[RenodeDeviceFieldResolve]:
     return _parse_supported_peripheral(metadata.data, mod.id)
 
 
-def create_resolvers(mod: Design) -> list[RenodeDeviceFieldResolve]:
+def create_resolvers(mod: Module) -> list[RenodeDeviceFieldResolve]:
     metadata = mod.extensions.find_by_name("renode_peripheral_gen")
 
     if metadata is None:
@@ -557,7 +556,7 @@ class DeviceFilter:
         return status is not None and status
 
 
-def parse_external(des: Design) -> list[str]:
+def parse_external(des: Module) -> list[str]:
     metadata = des.extensions.find_by_name("renode_peripheral_gen")
 
     if metadata is None:
@@ -587,7 +586,7 @@ class OutputMap:
     includes: list[str]
 
 
-def parse_output_maps(des: Design) -> list[OutputMap]:
+def parse_output_maps(des: Module) -> list[OutputMap]:
     metadata = des.extensions.find_by_name("renode_peripheral_gen")
 
     if metadata is None:

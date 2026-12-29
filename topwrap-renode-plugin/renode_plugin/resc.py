@@ -3,7 +3,6 @@ from functools import cache
 from pathlib import Path
 
 from jinja2 import Template
-from topwrap.model.design import Design
 from topwrap.model.module import Module
 from typing_extensions import Any, Optional, cast
 
@@ -148,12 +147,9 @@ class RESC_Simple:
 
     @staticmethod
     def from_top_module(top_module: Module, renode_map: RenodeMapping) -> "RESC_Simple":
-        if top_module.design is None:
-            raise ValueError(f"{top_module.id.combined()} is not a top level module")
-        design = cast(Design, top_module.design)
-        name = design.parent.id.name
+        name = top_module.id.name
 
-        extension_data = design.extensions.find_by_name("renode_resc")
+        extension_data = top_module.extensions.find_by_name("renode_resc")
 
         if extension_data is None:
             return RESC_Simple(design_name=name)
